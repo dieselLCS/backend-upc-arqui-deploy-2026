@@ -1,9 +1,12 @@
 package com.empresa.entity;
 
-import jakarta.persistence.*;
-import lombok.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import jakarta.persistence.*;
+import lombok.*;
 
 @Data
 @NoArgsConstructor
@@ -17,9 +20,20 @@ public class PagoServicio {
     @Column(name = "idPago")
     private Integer idPago;
 
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idEstancia", nullable = false)
     private Estancia estancia;
+
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idMetodoPago", nullable = false)
+    private DataCatalogo metodoPago;
+
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idTipoServicio", nullable = false)
+    private DataCatalogo tipoServicio;
 
     @Column(name = "concepto", nullable = false, length = 100)
     private String concepto;
