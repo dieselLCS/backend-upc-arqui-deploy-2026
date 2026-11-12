@@ -29,7 +29,7 @@ CREATE TABLE `catalogo` (
   `descripcion` text,
   `estado` varchar(45) DEFAULT '1',
   PRIMARY KEY (`idCatalogo`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -38,7 +38,7 @@ CREATE TABLE `catalogo` (
 
 LOCK TABLES `catalogo` WRITE;
 /*!40000 ALTER TABLE `catalogo` DISABLE KEYS */;
-INSERT INTO `catalogo` VALUES (1,'Tipo Habitación','1'),(2,'Estado Habitación','1'),(3,'Estado Reserva','1'),(4,'Método Pago','1'),(5,'Tipo Servicio Hotel','1');
+INSERT INTO `catalogo` VALUES (1,'Tipo Habitación','1'),(2,'Estado Habitación','1'),(3,'Estado Reserva','1'),(4,'Método Pago','1'),(5,'Tipo Servicio Hotel','1'),(6,'Estado Estancia','1'),(7,'Tipo Huésped','1');
 /*!40000 ALTER TABLE `catalogo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -57,7 +57,7 @@ CREATE TABLE `datacatalogo` (
   PRIMARY KEY (`idDataCatalogo`),
   KEY `idCatalogo` (`idCatalogo`),
   CONSTRAINT `datacatalogo_ibfk_1` FOREIGN KEY (`idCatalogo`) REFERENCES `catalogo` (`idCatalogo`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -66,7 +66,7 @@ CREATE TABLE `datacatalogo` (
 
 LOCK TABLES `datacatalogo` WRITE;
 /*!40000 ALTER TABLE `datacatalogo` DISABLE KEYS */;
-INSERT INTO `datacatalogo` VALUES (1,'Simple','1',1),(2,'Doble','1',1),(3,'Suite Executive','1',1),(4,'Disponible','1',2),(5,'Ocupada','1',2),(6,'Mantenimiento','1',2),(7,'Confirmada','1',3),(8,'Cancelada','1',3),(9,'Completada','1',3);
+INSERT INTO `datacatalogo` VALUES (1,'Simple','1',1),(2,'Doble','1',1),(3,'Suite Executive','1',1),(4,'Disponible','1',2),(5,'Ocupada','1',2),(6,'Mantenimiento','1',2),(7,'Confirmada','1',3),(8,'Cancelada','1',3),(9,'Completada','1',3),(10,'Efectivo','1',4),(11,'Tarjeta','1',4),(12,'Transferencia','1',4),(13,'Alojamiento','1',5),(14,'Consumo','1',5),(15,'Adelanto','1',5),(16,'En curso','1',6),(17,'Finalizada','1',6),(18,'Cancelada','1',6),(19,'Nacional','1',7),(20,'Extranjero','1',7);
 /*!40000 ALTER TABLE `datacatalogo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -80,12 +80,15 @@ DROP TABLE IF EXISTS `estancia`;
 CREATE TABLE `estancia` (
   `idEstancia` int NOT NULL AUTO_INCREMENT,
   `idReserva` int NOT NULL,
+  `idEstadoEstancia` int NOT NULL,
   `checkInReal` datetime DEFAULT CURRENT_TIMESTAMP,
   `checkOutReal` datetime DEFAULT NULL,
   `observaciones` text,
   PRIMARY KEY (`idEstancia`),
   KEY `idReserva` (`idReserva`),
-  CONSTRAINT `estancia_ibfk_1` FOREIGN KEY (`idReserva`) REFERENCES `reserva` (`idReserva`)
+  KEY `idEstadoEstancia` (`idEstadoEstancia`),
+  CONSTRAINT `estancia_ibfk_1` FOREIGN KEY (`idReserva`) REFERENCES `reserva` (`idReserva`),
+  CONSTRAINT `estancia_ibfk_2` FOREIGN KEY (`idEstadoEstancia`) REFERENCES `datacatalogo` (`idDataCatalogo`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -95,7 +98,7 @@ CREATE TABLE `estancia` (
 
 LOCK TABLES `estancia` WRITE;
 /*!40000 ALTER TABLE `estancia` DISABLE KEYS */;
-INSERT INTO `estancia` VALUES (1,3,'2026-03-10 14:00:00','2026-03-12 11:00:00','Huésped dejó la habitación sin novedades.'),(2,1,'2026-03-20 12:00:00',NULL,'Check-in anticipado concedido.'),(3,2,'2026-03-21 15:00:00',NULL,'Requiere cama adicional.'),(4,4,'2026-03-15 14:00:00','2026-03-15 18:00:00','Cancelación tardía presencial.'),(5,5,'2026-03-22 13:30:00',NULL,'Reserva estándar.');
+INSERT INTO `estancia` VALUES (1,3,17,'2026-03-10 14:00:00','2026-03-12 11:00:00','Huésped dejó la habitación sin novedades.'),(2,1,16,'2026-03-20 12:00:00',NULL,'Check-in anticipado concedido.'),(3,2,16,'2026-03-21 15:00:00',NULL,'Requiere cama adicional.'),(4,4,18,'2026-03-15 14:00:00','2026-03-15 18:00:00','Cancelación tardía presencial.'),(5,5,16,'2026-03-22 13:30:00',NULL,'Reserva estándar.');
 /*!40000 ALTER TABLE `estancia` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -142,6 +145,7 @@ DROP TABLE IF EXISTS `huesped`;
 CREATE TABLE `huesped` (
   `idHuesped` int NOT NULL AUTO_INCREMENT,
   `idUsuario` int NOT NULL,
+  `idTipoHuesped` int DEFAULT NULL,
   `nacionalidad` varchar(50) DEFAULT NULL,
   `telefono` varchar(20) DEFAULT NULL,
   `estado` varchar(45) DEFAULT '1',
@@ -157,7 +161,7 @@ CREATE TABLE `huesped` (
 
 LOCK TABLES `huesped` WRITE;
 /*!40000 ALTER TABLE `huesped` DISABLE KEYS */;
-INSERT INTO `huesped` VALUES (1,3,'Peruana','987111222','1'),(2,4,'Mexicana','987333444','1'),(3,5,'Colombiana','987555666','1'),(4,1,'Peruana','987777888','1'),(5,2,'Chilena','987999000','1');
+INSERT INTO `huesped` VALUES (1,3,19,'Peruana','987111222','1'),(2,4,20,'Mexicana','987333444','1'),(3,5,20,'Colombiana','987555666','1'),(4,1,19,'Peruana','987777888','1'),(5,2,20,'Chilena','987999000','1');
 /*!40000 ALTER TABLE `huesped` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -198,12 +202,18 @@ DROP TABLE IF EXISTS `pago_servicio`;
 CREATE TABLE `pago_servicio` (
   `idPago` int NOT NULL AUTO_INCREMENT,
   `idEstancia` int NOT NULL,
+  `idMetodoPago` int NOT NULL,
+  `idTipoServicio` int NOT NULL,
   `concepto` varchar(100) NOT NULL,
   `monto` decimal(10,2) NOT NULL,
   `fechaPago` datetime DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`idPago`),
   KEY `idEstancia` (`idEstancia`),
-  CONSTRAINT `pago_servicio_ibfk_1` FOREIGN KEY (`idEstancia`) REFERENCES `estancia` (`idEstancia`)
+  KEY `idMetodoPago` (`idMetodoPago`),
+  KEY `idTipoServicio` (`idTipoServicio`),
+  CONSTRAINT `pago_servicio_ibfk_1` FOREIGN KEY (`idEstancia`) REFERENCES `estancia` (`idEstancia`),
+  CONSTRAINT `pago_servicio_ibfk_2` FOREIGN KEY (`idMetodoPago`) REFERENCES `datacatalogo` (`idDataCatalogo`),
+  CONSTRAINT `pago_servicio_ibfk_3` FOREIGN KEY (`idTipoServicio`) REFERENCES `datacatalogo` (`idDataCatalogo`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -213,7 +223,7 @@ CREATE TABLE `pago_servicio` (
 
 LOCK TABLES `pago_servicio` WRITE;
 /*!40000 ALTER TABLE `pago_servicio` DISABLE KEYS */;
-INSERT INTO `pago_servicio` VALUES (1,1,'Alojamiento 2 noches',700.00,'2026-03-12 11:05:00'),(2,1,'Consumo de Minibar',45.00,'2026-03-12 11:05:00'),(3,2,'Adelanto Alojamiento',120.00,'2026-03-20 12:10:00'),(4,3,'Alojamiento total 4 noches',800.00,'2026-03-21 15:10:00'),(5,5,'Adelanto Alojamiento',130.00,'2026-03-22 13:35:00');
+INSERT INTO `pago_servicio` VALUES (1,1,10,13,'Alojamiento 2 noches',700.00,'2026-03-12 11:05:00'),(2,1,10,14,'Consumo de Minibar',45.00,'2026-03-12 11:05:00'),(3,2,11,15,'Adelanto Alojamiento',120.00,'2026-03-20 12:10:00'),(4,3,12,13,'Alojamiento total 4 noches',800.00,'2026-03-21 15:10:00'),(5,5,10,15,'Adelanto Alojamiento',130.00,'2026-03-22 13:35:00');
 /*!40000 ALTER TABLE `pago_servicio` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -370,4 +380,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-10-16 11:45:01
+-- Dump completed on 2026-11-12  0:00:53
