@@ -60,6 +60,7 @@ public class SecurityConfig   {
         					.requestMatchers("/url/huesped/**").permitAll()
         					.requestMatchers("/url/pagoServicio/**").permitAll()
         					.requestMatchers("/url/reserva/**").permitAll()
+        					.requestMatchers("/api/util/**").permitAll()
         .anyRequest()
         .authenticated());
         
