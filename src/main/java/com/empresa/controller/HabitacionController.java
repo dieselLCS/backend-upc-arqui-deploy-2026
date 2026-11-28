@@ -11,8 +11,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.empresa.dto.HabitacionGraficoDTO;
 import com.empresa.entity.Habitacion;
 import com.empresa.service.HabitacionService;
 
@@ -31,6 +33,28 @@ public class HabitacionController {
     @GetMapping
     public ResponseEntity<List<Habitacion>> lista() {
         return ResponseEntity.ok(service.listaHabitacion());
+    }
+
+    @GetMapping("/consultaDinamica")
+    public ResponseEntity<List<Habitacion>> consultaDinamica(
+            @RequestParam(name = "tipo", required = false, defaultValue = "-1") int tipo,
+            @RequestParam(name = "estado", required = false, defaultValue = "-1") int estado) {
+        return ResponseEntity.ok(service.consultaDinamica(tipo, estado));
+    }
+
+    @GetMapping("/grafico/tipo")
+    public ResponseEntity<List<HabitacionGraficoDTO>> graficoTipo() {
+        return ResponseEntity.ok(service.cantidadPorTipo());
+    }
+
+    @GetMapping("/grafico/estado")
+    public ResponseEntity<List<HabitacionGraficoDTO>> graficoEstado() {
+        return ResponseEntity.ok(service.cantidadPorEstado());
+    }
+
+    @GetMapping("/grafico/piso")
+    public ResponseEntity<List<HabitacionGraficoDTO>> graficoPiso() {
+        return ResponseEntity.ok(service.cantidadPorPiso());
     }
 
     @GetMapping("/{id}")

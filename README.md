@@ -4,7 +4,7 @@ Backend del sistema de hotel desarrollado como proyecto académico con una arqui
 
 * **Backend:** Java + Spring Boot (entregado terminado por el docente)
 * **Frontend:** Angular (lo desarrolla cada alumno)
-* **Base de datos:** MySQL
+* **Base de datos:** PostgreSQL
 * **Pruebas de API:** Postman
 
 ## 📋 Descripción
@@ -22,7 +22,7 @@ Los endpoints de estas tablas **no usan token**: no hace falta hacer login ni en
 * Spring Data JPA
 * Spring Security (los endpoints de este documento están abiertos con `permitAll`)
 * Maven (incluye `mvnw`)
-* MySQL
+* PostgreSQL
 
 ### Frontend (a cargo de los alumnos)
 
@@ -37,9 +37,10 @@ Los endpoints de estas tablas **no usan token**: no hace falta hacer login ni en
 
 ## ▶️ Ejecución del backend
 
-1. Crear la base de datos ejecutando el script `SQL_Grupo05_Sistema_Hotel.sql` en MySQL. Crea la base `grupo05_sistema_hotel` con datos de ejemplo.
-2. Revisar `src/main/resources/application.properties` y ajustar el usuario y la contraseña de MySQL a tu máquina (por defecto `root` / `mysql`).
-3. Levantar el backend:
+1. Crear una base de datos PostgreSQL llamada `grupo05_sistema_hotel` (por ejemplo, desde pgAdmin o con `createdb -U postgres grupo05_sistema_hotel`).
+2. Ejecutar `SQL_Grupo05_Sistema_Hotel_PostgreSQL.sql` dentro de esa base para crear las tablas y cargar los datos de ejemplo.
+3. La aplicación usa PostgreSQL por defecto. Configura la contraseña con la variable de entorno `DB_PASSWORD` (por defecto, `postgres`) o ajusta `spring.datasource.username` y `spring.datasource.password` en `src/main/resources/application.properties`.
+4. Levantar el backend:
 
 ```bash
 ./mvnw spring-boot:run

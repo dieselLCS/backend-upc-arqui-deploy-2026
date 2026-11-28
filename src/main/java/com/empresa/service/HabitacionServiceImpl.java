@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.empresa.dto.HabitacionGraficoDTO;
 import com.empresa.entity.Habitacion;
 import com.empresa.repository.HabitacionRepository;
 
@@ -34,5 +35,25 @@ public class HabitacionServiceImpl implements HabitacionService {
     @Override
     public void eliminaHabitacion(int id) {
         repository.deleteById(id);
+    }
+
+    @Override
+    public List<Habitacion> consultaDinamica(int tipo, int estado) {
+        return repository.consultaDinamica(tipo, estado);
+    }
+
+    @Override
+    public List<HabitacionGraficoDTO> cantidadPorTipo() {
+        return repository.cantidadPorTipo();
+    }
+
+    @Override
+    public List<HabitacionGraficoDTO> cantidadPorEstado() {
+        return repository.cantidadPorEstado();
+    }
+
+    @Override
+    public List<HabitacionGraficoDTO> cantidadPorPiso() {
+        return repository.cantidadPorPiso();
     }
 }
