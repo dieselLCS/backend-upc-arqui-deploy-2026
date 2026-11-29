@@ -22,7 +22,7 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/url/huesped")
-@CrossOrigin(AppSettings.URL_CROSS_ORIGIN)
+@CrossOrigin(originPatterns = { AppSettings.URL_CROSS_ORIGIN, AppSettings.URL_CROSS_ORIGIN_VERCEL })
 @RequiredArgsConstructor
 public class HuespedController {
 

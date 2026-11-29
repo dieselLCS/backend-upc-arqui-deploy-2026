@@ -4,6 +4,9 @@ public class AppSettings {
 
 	public static final String URL_CROSS_ORIGIN = "http://localhost:4200";
 
+	// Frontend publicado en Vercel (produccion y previews del proyecto)
+	public static final String URL_CROSS_ORIGIN_VERCEL = "https://frontend-upc-arqui-deploy-2026*.vercel.app";
+
 	public static final int CATALOGO_01_TIPO_HABITACION = 1;
 	public static final int CATALOGO_02_ESTADO_HABITACION = 2;
 	public static final int CATALOGO_03_ESTADO_RESERVA = 3;
